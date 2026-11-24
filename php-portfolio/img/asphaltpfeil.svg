@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#c0392b" opacity="0.14"/>
+  <g fill="none" stroke="#c0392b" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="95" cy="140" r="44"/><circle cx="225" cy="140" r="44"/>
+    <path d="M95 140 L135 80 L205 80 L225 140 M135 80 L160 140 L205 80 M160 140 L95 140 M125 64 L148 64 M205 80 L198 58 L218 58"/>
+    <path d="M218 58 Q232 58 228 72"/>
+  </g>
+  <text x="160" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#c0392b">Rennrad</text>
+</svg>
