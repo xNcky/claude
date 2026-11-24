@@ -249,6 +249,96 @@ main.inhalt {
   color: #a33;
 }
 
+/* ---------- Filterformular (Produktseite) ---------- */
+.filter {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 14px 18px;
+  margin-bottom: 20px;
+  padding: 20px;
+  border: 1px solid var(--rand);
+  border-radius: 10px;
+  background: #fff;
+}
+
+.filter label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.filter input[type="text"],
+.filter input[type="number"],
+.filter select {
+  padding: 8px 10px;
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.filter-haken,
+.filter-knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  grid-column: 1 / -1;
+}
+
+.filter-haken label {
+  flex-direction: row;
+  align-items: center;
+  font-weight: 400;
+}
+
+.filter input[type="submit"] {
+  padding: 10px 22px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--orange);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.filter input[type="submit"]:hover {
+  background: #cf6420;
+}
+
+.produkttabelle td:nth-child(2) {
+  min-width: 220px;
+}
+
+/* Suchkriterien als kleine "Chips" (Chatbot und Startseite) */
+.kriterien {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.kriterien li,
+.kriterien a {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 14px;
+  background: var(--hellgruen);
+  color: var(--dunkel);
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.kriterien a:hover {
+  background: var(--gruen);
+  color: #fff;
+}
+
 /* ---------- Chatbot ---------- */
 .chatformular {
   padding: 20px;

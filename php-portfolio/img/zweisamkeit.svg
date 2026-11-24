@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#2b5fa8" opacity="0.14"/>
+  <g fill="none" stroke="#2b5fa8" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="60" cy="150" r="32"/><circle cx="260" cy="150" r="32"/>
+    <path d="M60 150 L100 90 L220 90 L260 150 M100 90 L130 150 L170 90 L200 150 L220 90 M130 150 L60 150 M130 150 L200 150 M90 74 L112 74 M160 74 L182 74 M220 90 L214 68 L236 68"/>
+  </g>
+  <text x="160" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#2b5fa8">Tandem</text>
+</svg>

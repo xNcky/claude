@@ -26,6 +26,18 @@ foreach ($produkte as $produkt)
     }
 }
 
+// Schnellsuche: Links zur Produktseite mit fertigen Suchkriterien (GET-Parameter => Beschriftung)
+$schnellsuche = array
+(
+    'mitfahrer=1'                    => 'Mit Platz für Mitfahrer',
+    'mitfahrer=2&einsatz=Familie'    => 'Für Familien mit 2 Kindern',
+    'elektrisch=on'                  => 'Alle E-Bikes',
+    'einsatz=Pendeln&max_preis=1000' => 'Pendeln unter 1.000 EUR',
+    'einsatz=Gelände'                => 'Für das Gelände',
+    'max_gewicht=12'                 => 'Leichte Räder bis 12 kg',
+    'nur_angebote=on'                => 'Alle Angebote'
+);
+
 require 'view/top.php';
 require 'view/menue.php';
 ?>
@@ -36,6 +48,15 @@ require 'view/menue.php';
           Ob Stadtrad, E-Bike, Lastenrad oder Rennrad – wir finden das passende Rad für Sie.
         </p>
         <a class="knopf" href="chatbot.php">Jetzt beraten lassen</a>
+      </section>
+
+      <section>
+        <h2>Schnellsuche</h2>
+        <ul class="kriterien">
+<?php foreach ($schnellsuche as $link => $beschriftung): ?>
+          <li><a href="produkte.php?<?php echo $link; ?>"><?php echo htmlspecialchars($beschriftung); ?></a></li>
+<?php endforeach; ?>
+        </ul>
       </section>
 
       <section>

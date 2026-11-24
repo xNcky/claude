@@ -4,8 +4,9 @@
  *
  * Ablauf:
  *  1) Eingabe des Kunden aus dem Webformular lesen
- *  2) Eingabe nach Produktnamen und Suchbegriffen durchsuchen
- *  3) System Prompt um die gefundenen Produktinformationen erweitern
+ *  2) Eingabe nach Produktnamen, Suchbegriffen und Suchkriterien durchsuchen
+ *     (z. B. Preisgrenze, Anzahl Mitfahrer, Körpergröße, Elektromotor)
+ *  3) System Prompt um die Wünsche und die passenden Produkte erweitern
  *  4) Anfrage an das Large Language Model (OpenRouter oder Ollama) senden
  *  5) Frage und Antwort ausgeben
  */
@@ -28,6 +29,7 @@ $eingabe            = '';
 $antwort            = null;
 $fehlermeldung      = null;
 $gefundene_produkte = array();
+$kriterien          = array();
 
 // Formular wurde abgeschickt
 if (isset($_POST['prompt']))
@@ -40,11 +42,13 @@ if (isset($_POST['prompt']))
     }
     else
     {
-        // 2) Produktsuche in der Eingabe
-        $gefundene_produkte = produkte_suchen($eingabe, $produkte);
+        // 2) Produktsuche und Suchkriterien in der Eingabe
+        $suche              = produkte_finden($eingabe, $produkte);
+        $gefundene_produkte = $suche['produkte'];
+        $kriterien          = $suche['kriterien'];
 
         // 3) System Prompt erweitern
-        $system_prompt = system_prompt_erstellen($config['system_prompt'], $produkte, $gefundene_produkte, $config['waehrung']);
+        $system_prompt = system_prompt_erstellen($config['system_prompt'], $produkte, $gefundene_produkte, $config['waehrung'], $kriterien);
 
         // 4) Anfrage an das LLM
         $ergebnis = llm_anfrage($eingabe, $system_prompt, $config);
@@ -67,7 +71,8 @@ require 'view/menue.php';
       <p>
         Hallo, ich bin <strong>Vera</strong>, Ihre digitale Verkaufsberaterin.
         Fragen Sie mich zu unseren Fahrrädern und unserem Zubehör – zum Beispiel:
-        „Was kostet das Lastesel Cargo?“ oder „Habt ihr ein Rennrad unter 2.000 Euro?“
+        „Was kostet das Lastesel Cargo?“, „Habt ihr ein Rennrad unter 2.000 Euro?“ oder
+        „Ich suche ein E-Bike für 2 Kinder“.
       </p>
 
       <form class="chatformular" method="post" action="chatbot.php">
@@ -98,15 +103,34 @@ require 'view/menue.php';
       </div>
 <?php endif; ?>
 
+<?php if (count($kriterien) > 0): ?>
+      <section>
+        <h2>Erkannte Suchkriterien</h2>
+        <ul class="kriterien">
+<?php foreach (kriterien_als_text($kriterien, $config['waehrung']) as $kriterium): ?>
+          <li><?php echo htmlspecialchars($kriterium); ?></li>
+<?php endforeach; ?>
+        </ul>
+      </section>
+<?php endif; ?>
+
 <?php if (count($gefundene_produkte) > 0): ?>
       <section>
-        <h2>Erkannte Produkte</h2>
+        <h2>Passende Produkte</h2>
         <div class="karten klein">
 <?php foreach ($gefundene_produkte as $produkt): ?>
           <article class="karte">
             <img src="img/<?php echo htmlspecialchars($produkt['bild']); ?>" alt="<?php echo htmlspecialchars($produkt['name']); ?>">
             <h3><?php echo htmlspecialchars($produkt['name']); ?></h3>
             <p class="preis"><strong><?php echo preis_formatieren(endpreis_berechnen($produkt), $config['waehrung']); ?></strong></p>
+            <p class="hinweis">
+              <?php echo htmlspecialchars($produkt['kategorie']); ?>
+              &middot; <?php echo $produkt['elektrisch'] ? 'Elektro, ' . $produkt['reichweite'] . ' km' : 'ohne Motor'; ?>
+<?php if ($produkt['mitfahrer'] > 0): ?>
+              &middot; <?php echo $produkt['mitfahrer']; ?> Mitfahrer
+<?php endif; ?>
+              &middot; <?php echo $produkt['verfuegbar'] ? 'lieferbar' : 'nicht vorrätig'; ?>
+            </p>
           </article>
 <?php endforeach; ?>
         </div>

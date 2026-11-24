@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#c9a227" opacity="0.16"/>
+  <g fill="none" stroke="#a8861a" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="190" cy="160" r="28"/>
+    <path d="M120 150 L120 95 Q120 70 150 70 L230 70 Q255 70 255 100 L255 150 Z M120 120 L60 140 L40 140"/>
+  </g>
+  <text x="160" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#a8861a">Kinderanhänger</text>
+</svg>

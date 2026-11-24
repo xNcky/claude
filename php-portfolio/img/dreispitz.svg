@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
+  <rect width="320" height="240" fill="#8a2c45" opacity="0.14"/>
+  <g fill="none" stroke="#8a2c45" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="80" cy="150" r="30"/><circle cx="235" cy="155" r="25"/><circle cx="265" cy="150" r="25" opacity="0.5"/>
+    <path d="M80 150 L120 80 L105 80 M120 80 L140 150 L235 150 M140 150 L200 110 L250 110 M195 95 L275 95 L265 125 L205 125 Z"/>
+  </g>
+  <text x="160" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#8a2c45">E-Dreirad</text>
+</svg>

@@ -17,17 +17,41 @@ So funktioniert der Chatbot:
      der Produktnamen und hinterlegten Suchbegriffen durchsucht. Die Suche
      wandelt dazu Eingabe und Suchbegriffe in Kleinbuchstaben um, damit z. B.
      „helm“ auch „Kopfsache Helm“ findet.
+     Zusätzlich erkennt der Chatbot mit preg_match() Suchkriterien im Text:
+       „unter 2.000 Euro“      -> Preis bis 2.000 EUR
+       „für 2 Kinder“          -> mindestens 2 Mitfahrer
+       „für zwei Personen“     -> mindestens 1 Mitfahrer (Fahrer zählt mit)
+       „ich bin 1,85 m groß“   -> passende Körpergröße 185 cm
+       „bis 12 kg“             -> Gewicht des Rads bis 12 kg
+       „100 km“                -> Reichweite ab 100 km (nur E-Bikes)
+       „E-Bike“, „Akku“, ...   -> mit Elektromotor
+       „zur Arbeit“, „Wald“,.. -> Einsatzbereich Pendeln, Gelände, ...
+     Die gefundenen Produkte werden nach diesen Kriterien gefiltert. Wurde
+     kein Produkt genannt, wird das ganze Sortiment gefiltert.
   3) Der System Prompt aus der Konfigurationsdatei wird erweitert um
-       - eine kurze Übersicht über das ganze Sortiment (Name + Kategorie) und
+       - eine kurze Übersicht über das ganze Sortiment (Name + Kategorie),
+       - die erkannten Wünsche des Kunden (Suchkriterien) und
        - die vollständigen Informationen (Beschreibung, Preis, Rabatt,
-         Endpreis, Verfügbarkeit) aller gefundenen Produkte.
+         Endpreis, Verfügbarkeit und alle technischen Daten) der passenden
+         Produkte.
+       Passt kein Produkt, wird das Modell angewiesen, das ehrlich zu sagen.
   4) Frage und System Prompt werden per CURL an das LLM geschickt
      (standardmäßig online über OpenRouter, alternativ lokal über
      Ollama).
-  5) Frage, Antwort und die erkannten Produkte werden angezeigt.
+  5) Frage, Antwort, die erkannten Suchkriterien und die passenden Produkte
+     werden angezeigt.
 
-Die Produktdaten (13 Produkte mit je 8 Eigenschaften) liegen in einem
+Die Produktdaten (16 Produkte mit je 20 Eigenschaften, u. a. Einsatzbereich,
+Anzahl Mitfahrer, Elektromotor, Reichweite, Gewicht, Zuladung, Gänge,
+Laufradgröße, passende Körpergröße, Farben und Garantie) liegen in einem
 mehrdimensionalen Array. Die Produkttabelle wird automatisch daraus erzeugt.
+
+Auf der Produktseite können die Produkte über ein Filterformular (GET)
+gesucht werden: Suchbegriff, Kategorie, Einsatzbereich, Höchstpreis,
+Mitfahrer, Körpergröße, Höchstgewicht, Mindestreichweite, Mindestanzahl
+Gänge, nur mit Elektromotor, nur lieferbar, nur Angebote sowie eine
+Sortierung (Name, Preis, Gewicht, Reichweite). Die Startseite enthält
+Schnellsuche-Links mit fertigen Suchkriterien.
 
 
 2. VERWENDUNGSZWECK
@@ -68,19 +92,21 @@ portfolio/
 ├── img/                  Produktbilder (SVG) und Logo
 ├── model/
 │   ├── funktionen.php    eigene Funktionen: Preisberechnung und -formatierung,
-│   │                     Produktsuche, Erstellen des System Prompts,
-│   │                     API-Anfragen an OpenRouter und Ollama
-│   └── produktdaten.php  mehrdimensionaler Array mit 13 Produkten
-│                         (Name, Suchbegriffe, Kategorie, Preis, Rabatt,
-│                         Verfügbarkeit, Beschreibung, Bild)
+│   │                     Produktsuche, Suchkriterien (aus Formular und
+│   │                     Text), Filtern und Sortieren, Erstellen des System
+│   │                     Prompts, API-Anfragen an OpenRouter und Ollama
+│   └── produktdaten.php  mehrdimensionaler Array mit 16 Produkten
+│                         mit je 20 Eigenschaften (siehe Kommentar in der
+│                         Datei)
 ├── view/
 │   ├── top.php           oberer Teil der HTML-Seiten (Kopf, Logo)
 │   ├── menue.php         Navigationsmenü, hebt die aktuelle Seite hervor
 │   └── bottom.php        unterer Teil der HTML-Seiten (Fußzeile)
 ├── chatbot.php           Controller: der Chatbot-Assistent „Vera“
-├── index.php             Controller: Homepage mit aktuellen Angeboten
+├── index.php             Controller: Homepage mit Schnellsuche und Angeboten
 ├── kontakt.php           Controller: Kontakt, Öffnungszeiten und Impressum
-├── produkte.php          Controller: HTML-Tabelle mit allen Produkten
+├── produkte.php          Controller: Filterformular und HTML-Tabelle mit
+│                         allen passenden Produkten
 └── README.txt            diese Datei
 
 Die Controller binden mit require_once bzw. require die Konfiguration, das
