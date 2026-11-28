@@ -15,13 +15,23 @@ Suchbegriffen und Kategorien. Die Daten der gefundenen Produkte werden
 an den System Prompt angehängt, damit das Sprachmodell korrekte Preise,
 Rabatte und Verfügbarkeiten nennen kann.
 
-WICHTIG: Die Suche erkennt nur Produktnamen und Suchbegriffe (z. B. "Kreuzer",
-"Fracht", "Familie"), keine Zahlen. Bei offenen Fragen ohne solche Begriffe,
-z. B. "Welches Schiff passt für eine Besatzung von 50 Personen?", stellt der
-Chatbot die Kategorien vor und fragt nach. Die Auswahl des passenden Produkts
-trifft das Sprachmodell; kleine Modelle wie gemma3:1b können sich dabei irren.
-Der Chatbot ist ausgelegt, mit einem Schiffsnamen oder einer Kategorie
-gefragt zu werden.
+Zusätzlich wertet die Suche Zahlen in der Eingabe aus:
+- Besatzung: Kennwort wie "Personen", "Passagiere", "Besatzung" oder
+  "Menschen" und eine Zahl unter 10.000, z. B. "für 50 Personen"
+- Preis: Kennwort wie "Preis", "Geld", "Budget" oder "Euro" und eine
+  Zahl über 100.000, z. B. "Budget 500.000 Euro" oder "unter 1,5 Mio"
+- Wörter wie "unter", "bis", "maximal" bzw. "über", "ab", "mindestens"
+  legen fest, ob die Zahl ein Höchst- oder Mindestwert ist. Ohne solches
+  Wort gilt der Preis als Höchstpreis und die Besatzung als Mindestanzahl.
+- "lieferbar"/"sofort" und "Rabatt"/"reduziert" grenzen die Suche auf
+  lieferbare bzw. rabattierte Schiffe ein.
+Die Grenzen (10.000 und 100.000) stehen in config/config.php. Namentlich
+genannte Schiffe werden immer an das Modell übergeben; Schiffe aus einer
+Kategorie bzw. dem ganzen Sortiment nur, wenn sie zu den Angaben passen.
+Passt kein Schiff zu den Angaben, bekommt das Modell eine Standardnachricht
+('keine_treffer_nachricht' in config/config.php), die es dem Kunden
+ausgibt. Die Auswahl des passenden Produkts trifft das Sprachmodell;
+kleine Modelle wie gemma3:1b können sich dabei irren.
 
 VERWENDUNGSZWECK
 ----------------
@@ -50,7 +60,8 @@ VORAUSSETZUNGEN
 PROJEKTDATEIEN
 --------------
 config/config.php       Konfiguration (Firmenname, LLM-Anbieter, Modell,
-                        Server-Adressen, OpenRouter-API-Key, System Prompt)
+                        Server-Adressen, OpenRouter-API-Key, System Prompt,
+                        Grenzen der Zahlensuche, Standardnachricht)
 css/app.css             Gestaltung aller Seiten
 img/                    Symbole (SVG) für Logo, Menü und Kategorien
 model/funktionen.php    Eigene Funktionen: Produktsuche, Aufbau des
@@ -82,6 +93,9 @@ INSTALLATION UND KONFIGURATION
      'openrouter_api_key'   => eigener API-Key (nur bei 'openrouter' nötig)
      'openrouter_reasoning' => true/false: Modell "denkt" vor der Antwort nach
      'system_prompt'        => Grundanweisung für den Chatbot
+     'grenze_besatzung'     => Zahlen darunter gelten als Besatzung (10000)
+     'grenze_preis'         => Zahlen darüber gelten als Preis (100000)
+     'keine_treffer_nachricht' => Antwort, wenn kein Schiff passt
 4. Bei Ollama: "ollama serve" starten und das Modell herunterladen.
 5. Im Browser aufrufen, z. B. http://localhost/<Ordnername>/index.php
 
@@ -110,6 +124,8 @@ Wofür die KI hauptsächlich verwendet wurde:
   Produkttabelle mit Filter, Chatbot-Formular mit Modellauswahl,
   API-Aufrufe für Ollama und OpenRouter
 - Produktsuche verbessern
+- Zahlensuche nach Preis und Besatzung, zusätzliche Suchbegriffe zur
+  Eingrenzung und Standardnachricht ohne Treffer (nach meinen Vorgaben)
 - Gestaltung mit CSS (minimales, helles Design)
 - Fehlersuche, Testen der Seiten und Grundgerüst dieser README-Datei
 

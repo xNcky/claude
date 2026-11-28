@@ -11,28 +11,28 @@ $kategorien = array
         'name' => 'Shuttle',
         'bild' => 'shuttle.svg',
         'beschreibung' => 'Kleine, wendige Schiffe für Personentransport und kurze Strecken.',
-        'suchbegriffe' => array('shuttle', 'passagier', 'familie', 'urlaub', 'ausflug', 'pendeln', 'taxi', 'privat')
+        'suchbegriffe' => array('shuttle', 'passagierschiff', 'personentransport', 'familie', 'urlaub', 'ausflug', 'tourist', 'pendeln', 'taxi', 'privat', 'kurzstrecke', 'einsteiger')
     ),
     'sternenjaeger' => array
     (
         'name' => 'Sternenjäger',
         'bild' => 'starfighter.svg',
         'beschreibung' => 'Schnelle Ein- und Zweisitzer für Eskorte und Abfangeinsätze.',
-        'suchbegriffe' => array('sternenjäger', 'jäger', 'jaeger', 'fighter', 'kampf', 'kämpf', 'verteidig', 'schutz', 'eskorte', 'wendig', 'schnell')
+        'suchbegriffe' => array('sternenjäger', 'jäger', 'jaeger', 'fighter', 'kampf', 'kämpf', 'verteidig', 'schutz', 'eskorte', 'wendig', 'schnell', 'abfang', 'patrouill', 'militär', 'pilot', 'einsitzer', 'zweisitzer')
     ),
     'frachtschiff' => array
     (
         'name' => 'Frachtschiff',
         'bild' => 'freighter.svg',
         'beschreibung' => 'Robuste Transporter für Waren, Rohstoffe und lange Handelsrouten.',
-        'suchbegriffe' => array('fracht', 'transport', 'ladung', 'waren', 'güter', 'handel', 'rohstoff', 'lieferung')
+        'suchbegriffe' => array('fracht', 'transport', 'ladung', 'waren', 'güter', 'handel', 'rohstoff', 'lieferung', 'cargo', 'logistik', 'container', 'spedition', 'nutzlast')
     ),
     'kreuzer' => array
     (
         'name' => 'Kreuzer',
         'bild' => 'cruiser.svg',
         'beschreibung' => 'Große Schiffe für Expeditionen, Flottenführung und lange Missionen.',
-        'suchbegriffe' => array('kreuzer', 'cruiser', 'flaggschiff', 'expedition', 'erkund', 'mission', 'flotte')
+        'suchbegriffe' => array('kreuzer', 'cruiser', 'flaggschiff', 'expedition', 'erkund', 'entdeck', 'mission', 'flotte', 'langstrecke', 'kommando', 'schlachtschiff', 'großraumschiff')
     )
 );
 
@@ -109,7 +109,7 @@ $produkte = array
     array
     (
         'name' => 'Nachtschwalbe',
-        'suchbegriffe' => array('schwalbe', 'tarnung'),
+        'suchbegriffe' => array('schwalbe', 'tarnung', 'tarnkappe', 'stealth'),
         'kategorie' => 'sternenjaeger',
         'preis' => 560000,
         'rabatt' => 0,
@@ -120,7 +120,7 @@ $produkte = array
     array
     (
         'name' => 'Komet Duo',
-        'suchbegriffe' => array('komet'),
+        'suchbegriffe' => array('komet', 'duo'),
         'kategorie' => 'sternenjaeger',
         'preis' => 480000,
         'rabatt' => 15,
@@ -166,7 +166,7 @@ $produkte = array
     array
     (
         'name' => 'Karawane',
-        'suchbegriffe' => array('karawane'),
+        'suchbegriffe' => array('karawane', 'konvoi'),
         'kategorie' => 'frachtschiff',
         'preis' => 2100000,
         'rabatt' => 0,
@@ -201,7 +201,7 @@ $produkte = array
     array
     (
         'name' => 'Meridian',
-        'suchbegriffe' => array('meridian', 'forschung'),
+        'suchbegriffe' => array('meridian', 'forschung', 'wissenschaft', 'labor'),
         'kategorie' => 'kreuzer',
         'preis' => 9800000,
         'rabatt' => 5,
@@ -212,7 +212,7 @@ $produkte = array
     array
     (
         'name' => 'Bastion',
-        'suchbegriffe' => array('bastion'),
+        'suchbegriffe' => array('bastion', 'festung'),
         'kategorie' => 'kreuzer',
         'preis' => 14500000,
         'rabatt' => 0,
