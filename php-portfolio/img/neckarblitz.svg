@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240">
-  <rect width="320" height="240" fill="#1f6fb2" opacity="0.14"/>
-  <g fill="none" stroke="#1f6fb2" stroke-width="7" stroke-linecap="round" stroke-linejoin="round">
-    <circle cx="95" cy="140" r="42"/><circle cx="225" cy="140" r="42"/>
-    <path d="M95 140 L135 80 L205 80 L225 140 M135 80 L160 140 L205 80 M160 140 L95 140 M125 64 L148 64 M205 80 L198 58 L218 58"/>
-    <rect x="140" y="92" width="30" height="16" rx="4"/><path d="M262 40 L250 62 L262 62 L250 84" stroke-width="5"/>
-  </g>
-  <text x="160" y="222" text-anchor="middle" font-family="Arial, sans-serif" font-size="16" fill="#1f6fb2">E-Bike</text>
-</svg>
