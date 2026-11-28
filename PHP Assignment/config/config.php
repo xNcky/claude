@@ -24,6 +24,16 @@ $config = array
     // URL des Ollama-API-Endpunkts
     'ollama_url' => 'http://localhost:11434/api/generate',
 
+    // Grenzen für die Zahlensuche im Chatbot:
+    // Zahlen unter 'grenze_besatzung' mit Kennwort wie "Personen" -> Suche nach Besatzung
+    // Zahlen über 'grenze_preis' mit Kennwort wie "Preis" oder "Budget" -> Suche nach Preis
+    'grenze_besatzung' => 10000,
+    'grenze_preis'     => 100000,
+
+    // Standardnachricht, wenn kein Raumschiff zu den Angaben des Kunden passt
+    'keine_treffer_nachricht' => 'Zu Ihren Angaben haben wir leider kein passendes Raumschiff im Sortiment. '
+        . 'Möchten Sie Ihre Angaben, zum Beispiel Budget oder Besatzung, anpassen? Dann suche ich gerne erneut für Sie.',
+
     // System Prompt: Anweisungen für das Large Language Model
     'system_prompt' => 'Du bist Nova, die Verkaufsassistentin der Veritas Stellar Corp. '
         . 'Die Firma hat ihren Sitz in den VESD (Vereinigte Eigenständige Staaten Deutschlands) '

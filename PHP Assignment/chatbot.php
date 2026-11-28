@@ -9,6 +9,7 @@ $aktive_seite = 'chatbot';      // als aktiv gekennzeichnete Seite
 $frage = '';                    // Deklarierung der Frage (Prompt für die KI)
 $antwort = '';                  // Deklariereung des Outputs der KI
 $gefundene_produkte = array();  // gefundene Produkte aus den Funktionen
+$kriterien = array();           // erkannte Suchkriterien (Preis, Besatzung, ...)
 
 // gewählter Anbieter: aus dem Formular, sonst Standardwert aus der Konfiguration
 // ollame oder openrouter
@@ -25,13 +26,18 @@ if(isset($_POST['prompt']) && trim($_POST['prompt']) != '')
 {
     $frage = trim($_POST['prompt']);                    // Prompt aus dem Formular (eingabe) der später an die KI geht
 
-    // 1) Prompt nach Produktnamen und Suchbegriffen (auch der Kategorien) durchsuchen
-    $gefundene_produkte = produkte_suchen($frage, $produkte, $kategorien);
+    // 1) Prompt nach Zahlen und Kennwörtern durchsuchen (Preis, Besatzung, Verfügbarkeit, Rabatt)
+    $kriterien = suchkriterien_ermitteln($frage, $produkte, $config);
 
-    // 2) System Prompt um die Informationen der gefundenen Produkte erweitern
-    $system_prompt = system_prompt_erweitern($config['system_prompt'], $gefundene_produkte, $kategorien);
+    // 2) Prompt nach Produktnamen und Suchbegriffen (auch der Kategorien) durchsuchen,
+    //    eingegrenzt durch die Suchkriterien aus Schritt 1
+    $gefundene_produkte = produkte_suchen($frage, $produkte, $kategorien, $kriterien);
 
-    // 3) Anfrage an Ollama oder OpenRouter (je nach Auswahl)
+    // 3) System Prompt um die Informationen der gefundenen Produkte erweitern
+    //    (oder um die Standardnachricht, falls kein Raumschiff passt)
+    $system_prompt = system_prompt_erweitern($config['system_prompt'], $gefundene_produkte, $kategorien, $kriterien, $config);
+
+    // 4) Anfrage an Ollama oder OpenRouter (je nach Auswahl)
     if($anbieter == 'openrouter')       // Logik für Openrouter
     {
         $payload = array
@@ -144,6 +150,12 @@ if($frage != '')
     echo '<div class="absender">Nova <span class="modell">' . htmlentities(modell_anzeigename($anbieter, $config)) . '</span></div>';
     echo nl2br(htmlentities($antwort));
     echo '</div>';
+
+    // erkannte Suchkriterien anzeigen
+    if(kriterien_vorhanden($kriterien))
+    {
+        echo '<p class="klein">Erkannte Angaben: ' . htmlentities(kriterien_beschreiben($kriterien)) . '</p>';
+    }
 
     // erkannte Produkte anzeigen
     if(count($gefundene_produkte) > 0)
