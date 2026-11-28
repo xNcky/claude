@@ -1,0 +1,374 @@
+/* =============================================
+   Veritas Stellar Corp. - Stylesheet
+   Farben: Hintergrund #f6f6f3, Text #16181d,
+           Akzent #2f4bd8, Linien #e3e3de
+   ============================================= */
+
+/* Grundeinstellungen */
+body {
+  margin: 0px;
+  background-color: #f6f6f3;      /* Hintergrundfarbe: helles Grau */
+  color: #16181d;                 /* Textfarbe: fast schwarz */
+  font-family: sans-serif;        /* Zeichensatz: ohne Serifen */
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+a {
+  color: #2f4bd8;
+}
+
+h1 {
+  font-size: 2em;
+  margin: 0px 0px 10px 0px;
+}
+
+h2 {
+  font-size: 1.3em;
+  margin: 40px 0px 15px 0px;
+}
+
+h3 {
+  font-size: 1.05em;
+  margin: 8px 0px;
+}
+
+.klein {
+  font-size: 0.85em;
+  color: #6b6f78;
+}
+
+/* ---------- Kopfbereich mit Logo und Menü ---------- */
+header {
+  background-color: white;
+  border-bottom: 1px solid #e3e3de;
+}
+
+#kopfbereich {
+  max-width: 1000px;
+  margin: 0px auto;               /* zentriert */
+  padding: 12px 16px;
+  display: flex;                  /* Logo links, Menü rechts */
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+}
+
+#logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #16181d;
+  text-decoration: none;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#menue {
+  list-style: none;               /* keine Aufzählungspunkte */
+  margin: 0px;
+  padding: 0px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+#menue a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  color: #6b6f78;
+  text-decoration: none;
+}
+
+#menue a:hover,
+#menue a.aktiv {
+  background-color: #f6f6f3;
+  color: #16181d;
+}
+
+#menue a.aktiv {
+  font-weight: bold;
+}
+
+/* ---------- Inhaltsbereich ---------- */
+main {
+  max-width: 1000px;
+  margin: 0px auto;
+  padding: 40px 16px 60px 16px;
+}
+
+/* Startseite: Einleitung */
+#einleitung {
+  max-width: 620px;
+}
+
+#einleitung h1 {
+  font-size: 2.6em;
+}
+
+.vorzeile {
+  margin: 0px;
+  color: #2f4bd8;
+  font-size: 0.8em;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+/* Buttons */
+.knopf,
+input[type="submit"] {
+  display: inline-block;
+  margin: 10px 8px 0px 0px;
+  padding: 10px 18px;
+  border: 1px solid #2f4bd8;
+  border-radius: 8px;
+  background-color: #2f4bd8;
+  color: white;
+  font-size: 1em;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.knopf.hell {
+  background-color: transparent;
+  color: #2f4bd8;
+}
+
+/* Startseite: Kacheln der Kategorien */
+#kacheln {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.kachel,
+.karte {
+  flex: 1 1 200px;                /* mindestens 200px breit, sonst gleich verteilt */
+  padding: 20px;
+  background-color: white;
+  border: 1px solid #e3e3de;
+  border-radius: 10px;
+  color: #16181d;
+  text-decoration: none;
+}
+
+.kachel:hover {
+  border-color: #2f4bd8;
+}
+
+.kachel p {
+  margin: 0px 0px 10px 0px;
+  color: #6b6f78;
+  font-size: 0.92em;
+}
+
+/* Kontaktseite: zwei Spalten */
+#spalten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+/* ---------- Produktseite ---------- */
+#filter a {
+  display: inline-block;
+  margin: 0px 4px 8px 0px;
+  padding: 4px 12px;
+  border: 1px solid #e3e3de;
+  border-radius: 20px;
+  background-color: white;
+  color: #6b6f78;
+  text-decoration: none;
+}
+
+#filter a.aktiv {
+  border-color: #16181d;
+  color: #16181d;
+  font-weight: bold;
+}
+
+#produkttabelle {
+  width: 100%;
+  border-collapse: collapse;      /* keine doppelten Rahmenlinien */
+  background-color: white;
+  border: 1px solid #e3e3de;
+  font-size: 0.93em;
+}
+
+#produkttabelle th,
+#produkttabelle td {
+  padding: 10px 12px;
+  border-bottom: 1px solid #e3e3de;
+  text-align: left;
+}
+
+#produkttabelle th {
+  color: #6b6f78;
+  font-size: 0.8em;
+  text-transform: uppercase;
+}
+
+#produkttabelle tr:hover td {
+  background-color: #f6f6f3;
+}
+
+#produkttabelle .zahl {
+  text-align: right;              /* Zahlen rechtsbündig */
+}
+
+#produkttabelle .kategorie {
+  color: #6b6f78;
+}
+
+#produkttabelle .kategorie img {
+  vertical-align: middle;
+  margin-right: 6px;
+}
+
+.lieferbar {
+  color: #1f7a4d;                 /* grün */
+  font-weight: bold;
+}
+
+.ausverkauft {
+  color: #b33a3a;                 /* rot */
+  font-weight: bold;
+}
+
+/* ---------- Chatbot ---------- */
+#chat h1 {
+  font-size: 2.4em;
+}
+
+/* Begrüßungstext unter der Überschrift */
+#chateinleitung {
+  margin: 0px 0px 25px 0px;
+  font-size: 1.05em;
+}
+
+/* Formular als weiße Karte */
+#chatformular {
+  padding: 24px 28px;
+  background-color: white;
+  border: 1px solid #e3e3de;
+  border-radius: 12px;
+}
+
+/* Eingabefeld und Button nebeneinander */
+#eingabezeile {
+  display: flex;
+  gap: 10px;
+  margin: 8px 0px 10px 0px;
+}
+
+#eingabefeld {
+  flex: 1;                        /* nimmt den restlichen Platz ein */
+  min-width: 0px;
+  padding: 12px 16px;
+  border: 2px solid #e3e3de;
+  border-radius: 10px;
+  font-size: 1.05em;
+}
+
+#eingabefeld:focus {
+  border-color: #2f4bd8;          /* blauer Rahmen beim Tippen */
+  outline: none;
+}
+
+#eingabezeile input[type="submit"] {
+  margin: 0px;
+  padding: 12px 28px;
+  border-radius: 10px;
+  font-size: 1.05em;
+}
+
+/* Hinweis links, Modellauswahl rechts */
+#formularfuss {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* Auswahlliste für das Modell */
+#modellauswahl {
+  appearance: none;               /* Standard-Aussehen des Browsers entfernen */
+  padding: 5px 30px 5px 14px;
+  border: none;
+  border-radius: 20px;
+  /* helles Blau mit kleinem Pfeil rechts */
+  background: #eef1fd url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 4l4 4 4-4' fill='none' stroke='%232f4bd8' stroke-width='1.8'/%3E%3C/svg%3E") no-repeat right 11px center;
+  color: #2f4bd8;
+  font-size: 0.9em;
+  cursor: pointer;
+}
+
+/* Gesprächsverlauf unter dem Formular */
+#verlauf {
+  display: flex;
+  flex-direction: column;         /* Nachrichten untereinander */
+  margin-top: 25px;
+}
+
+.nachricht {
+  max-width: 80%;
+  padding: 14px 22px;
+  margin-bottom: 18px;
+  border: 1px solid #e3e3de;
+  border-radius: 14px;
+  background-color: white;
+  font-size: 1.05em;
+}
+
+/* Frage des Kunden: rechts, blau, nur so breit wie der Text */
+.nachricht.kunde {
+  align-self: flex-end;
+  max-width: 70%;
+  background-color: #2f4bd8;
+  border-color: #2f4bd8;
+  color: white;
+}
+
+/* Antwort von Nova: links, weiß */
+.nachricht.nova {
+  align-self: flex-start;
+}
+
+/* Name des Absenders über jeder Nachricht ("Sie" bzw. "Nova") */
+.absender {
+  margin-bottom: 4px;
+  font-size: 0.82em;
+  font-weight: bold;
+}
+
+/* kleine Pille mit dem Modell, z. B. "Ollama · gemma3:1b" */
+.modell {
+  margin-left: 6px;
+  padding: 2px 9px;
+  border-radius: 20px;
+  background-color: #eef1fd;
+  color: #2f4bd8;
+  font-size: 0.95em;
+  font-weight: normal;
+}
+
+/* ---------- Fußbereich ---------- */
+footer {
+  max-width: 1000px;
+  margin: 0px auto;
+  padding: 25px 16px;
+  border-top: 1px solid #e3e3de;
+  color: #6b6f78;
+  font-size: 0.85em;
+}
+
+footer a {
+  color: #6b6f78;
+}
